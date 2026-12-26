@@ -41,7 +41,17 @@
   --link: var(--lavender-500);
   --link-hover: var(--lavender-600);
   --link-underline: var(--lavender-300);
+  --code-bg: var(--neutral-100);
+  --code-border: var(--neutral-200);
   --border: var(--lavender-200);
+  --tag-bg: var(--yellow-100);
+  --tag-text: var(--yellow-600);
+  --tag-border: var(--yellow-200);
+  --quote-bg: var(--yellow-100);
+  --quote-border: var(--yellow-400);
+  --quote-text: var(--yellow-600);
+  --nav-active-bg: var(--yellow-100);
+  --nav-active-text: var(--yellow-700);
   --selection-bg: var(--yellow-100);
   --selection-text: var(--yellow-700);
   --accent-bar-start: var(--yellow-200);
@@ -75,7 +85,8 @@
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --measure: 520px;
+  --measure: 680px;
+  --measure-hub: 520px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -88,7 +99,17 @@
     --link: var(--lavender-200);
     --link-hover: var(--yellow-100);
     --link-underline: var(--lavender-400);
+    --code-bg: var(--lavender-700);
+    --code-border: var(--lavender-600);
     --border: var(--neutral-600);
+    --tag-bg: var(--yellow-600);
+    --tag-text: var(--yellow-100);
+    --tag-border: var(--yellow-500);
+    --quote-bg: var(--yellow-700);
+    --quote-border: var(--lavender-300);
+    --quote-text: var(--yellow-200);
+    --nav-active-bg: var(--lavender-700);
+    --nav-active-text: var(--lavender-200);
     --selection-bg: var(--lavender-500);
     --selection-text: var(--lavender-100);
     --accent-bar-start: var(--yellow-400);
@@ -181,15 +202,6 @@ body {
   72% {
     transform: translate3d(5.5%, -5%, 0) scale(1.1) rotate(3.5deg);
     opacity: 0.85;
-  }
-}
-
-@keyframes media-border-flow {
-  from {
-    --media-border-angle: 0deg;
-  }
-  to {
-    --media-border-angle: 360deg;
   }
 }
 
@@ -344,7 +356,576 @@ a:hover {
   left: 0;
 }
 
-/* Centered Linktree-style hub layout */
+.container {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Home header (matches Write.as minimalist centered header) */
+.site-header {
+  max-width: var(--measure);
+  margin: 3.5rem auto 4rem;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.site-title a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.site-title a:hover {
+  color: var(--link);
+}
+
+.site-subtitle {
+  margin: 0.6rem auto 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.site-nav {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--nav-active-text);
+  background-color: var(--nav-active-bg);
+  text-decoration: none;
+}
+
+/* Post-page distraction-free header */
+.post-header {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-header a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.post-header a:hover {
+  color: var(--link);
+}
+
+.post-header .brand {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+}
+
+.post-header .post-header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* Post stream on home page */
+.post-stream {
+  margin-top: 0;
+}
+
+.post-stream .post {
+  margin-bottom: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-stream .post:last-child {
+  margin-bottom: 2rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.single-post {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.post-meta {
+  margin-bottom: 1.5rem;
+}
+
+.post-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+}
+
+.single-post .post-title {
+  font-size: clamp(1.65rem, 3.6vw, 2.1rem);
+}
+
+.post-title a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.post-title a:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.post-date {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.post-tag {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--tag-text);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 999px;
+  padding: 0.12rem 0.65rem;
+}
+
+/* Post prose */
+.post-content {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.post-content > :first-child {
+  margin-top: 0;
+}
+
+.post-content > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--heading);
+}
+
+.post-content h2 {
+  font-size: 1.375rem;
+}
+
+.post-content h3 {
+  font-size: 1.15rem;
+}
+
+.post-content h4 {
+  font-size: 1rem;
+}
+
+.post-content p {
+  margin: 0 0 1.25rem;
+}
+
+.post-content ul,
+.post-content ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.post-content li {
+  margin-bottom: 0.4rem;
+}
+
+.post-content li > ul,
+.post-content li > ol {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.post-content blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.15rem;
+  background-color: var(--quote-bg);
+  border-left: 3px solid var(--quote-border);
+  border-radius: 0 6px 6px 0;
+  color: var(--quote-text);
+}
+
+.post-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+@keyframes media-border-flow {
+  from {
+    --media-border-angle: 0deg;
+  }
+  to {
+    --media-border-angle: 360deg;
+  }
+}
+
+.post-content img,
+.post-content video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem auto;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    conic-gradient(
+      from var(--media-border-angle, 135deg),
+      var(--media-border-1) 0%,
+      var(--media-border-2) 18%,
+      var(--media-border-3) 34%,
+      var(--media-border-4) 52%,
+      var(--media-border-5) 70%,
+      var(--media-border-6) 86%,
+      var(--media-border-1) 100%
+    ) border-box;
+  box-shadow: 0 2px 14px var(--media-shadow);
+  animation: media-border-flow 8s linear infinite;
+}
+
+@supports (background: conic-gradient(in oklab, red, blue)) {
+  .post-content img,
+  .post-content video {
+    background:
+      linear-gradient(var(--bg), var(--bg)) padding-box,
+      conic-gradient(
+        from var(--media-border-angle, 135deg) in oklab,
+        var(--media-border-1) 0%,
+        var(--media-border-2) 18%,
+        var(--media-border-3) 34%,
+        var(--media-border-4) 52%,
+        var(--media-border-5) 70%,
+        var(--media-border-6) 86%,
+        var(--media-border-1) 100%
+      ) border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .post-content img,
+  .post-content video {
+    animation: none;
+  }
+}
+
+.post-content hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.25rem 0;
+}
+
+.post-content code {
+  font-family: var(--font-code);
+  font-size: 0.875em;
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+}
+
+.post-content pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.125rem;
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.post-content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.post-content th,
+.post-content td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--code-border);
+  text-align: left;
+}
+
+.post-content th {
+  font-weight: 600;
+  color: var(--heading);
+  background-color: var(--code-bg);
+}
+
+.post-content .footnote {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.permalink-row {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.permalink-row a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.permalink-row a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Prev / Next & Pagination */
+.post-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.post-pagination a {
+  color: var(--muted);
+  text-decoration: none;
+  max-width: 48%;
+}
+
+.post-pagination a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.post-pagination .next-link {
+  margin-left: auto;
+  text-align: right;
+}
+
+.page-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.page-pagination a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.page-pagination a:hover {
+  text-decoration: underline;
+}
+
+.page-pagination .page-indicator {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archive */
+.archive-year {
+  margin: 2.25rem 0 0.85rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+}
+
+.archive-year:first-of-type {
+  margin-top: 0;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.archive-item:last-child {
+  border-bottom: none;
+}
+
+.archive-date {
+  flex: 0 0 6.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-title {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.archive-title:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  margin: 3rem 0;
+}
+
+/* 404 */
+.not-found {
+  text-align: center;
+  margin: 4rem auto;
+}
+
+.not-found h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+}
+
+.not-found p {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+/* Footer */
+.site-footer {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 3rem auto 0;
+  padding: 0 1.25rem 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0 0 1.75rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.site-footer .sep {
+  margin: 0 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    margin: 2.5rem auto 3rem;
+  }
+
+  .post-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .archive-item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .archive-date {
+    flex: none;
+  }
+}
+
+/* ==========================================================================
+   Hub / Main Site (schykle.com)
+   Scoped to .hub so both sites share one stylesheet without conflict.
+   ========================================================================== */
+
 .hub {
   flex: 1 0 auto;
   display: flex;
@@ -353,21 +934,20 @@ a:hover {
   padding: 3rem 1.25rem 2rem;
 }
 
-.container {
-  max-width: var(--measure);
-  width: 100%;
-  margin: 0 auto;
+.hub .container {
+  max-width: var(--measure-hub);
+  padding: 0;
 }
 
-.site-header {
-  margin-bottom: 2.25rem;
+.hub .site-header {
+  max-width: none;
+  margin: 0 0 2.25rem;
+  padding: 0;
   text-align: center;
 }
 
-.site-title {
-  margin: 0;
+.hub .site-title {
   font-size: clamp(2rem, 5vw, 2.5rem);
-  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.03em;
   color: var(--heading);
@@ -501,55 +1081,25 @@ a:hover {
   color: var(--link);
 }
 
-/* 404 */
-.not-found {
-  text-align: center;
+.hub .not-found {
   margin: 0 auto;
 }
 
-.not-found h1 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+.hub .not-found h1 {
   color: var(--heading);
-  margin: 0 0 0.75rem;
 }
 
-.not-found p {
-  color: var(--muted);
-  margin: 0 0 1.5rem;
-}
-
-/* Footer */
-.site-footer {
-  width: 100%;
-  max-width: var(--measure);
+.hub ~ .site-footer {
+  max-width: var(--measure-hub);
   margin: 1rem auto 0;
   padding: 0 1.25rem 2.5rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 
-.site-footer hr {
-  border: 0;
-  border-top: 1px solid var(--border);
+.hub ~ .site-footer hr {
   margin: 0 0 1.5rem;
-}
-
-.site-footer a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.site-footer a:hover {
-  color: var(--text);
-  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after,
   .link-card:hover,
   .link-card:focus-visible {
     animation: none;
@@ -573,7 +1123,7 @@ a:hover {
     padding: 2.5rem 1.25rem 1.5rem;
   }
 
-  .site-header {
+  .hub .site-header {
     margin-bottom: 1.75rem;
   }
 
